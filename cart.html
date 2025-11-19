@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUFFY BAKERY</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(pink,#f31596,#f70676);
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            color: #fcafe2;
+            background-color: #f31596;
+            height: 110px;
+            font-size: 40px;
+            font-style: italic;
+            font-family: cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .navbar {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 20px;
+            font-size: 18px;
+            font-style: italic;
+            margin-top: -85px;
+        }
+        .navbar a {
+            font-style: normal;
+            text-decoration: none;
+            color: maroon;
+            margin-bottom: 10px;
+        }
+        #container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 20px 20px 20px;
+        }
+        .cake-item {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 18px rgba(241,21,150,.11);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            padding-bottom: 20px;
+        }
+        .cake-item img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        .cake-item h3 {
+            margin: 14px 0 6px 0;
+            color: #f31596;
+            font-style: italic;
+        }
+        .cake-item p {
+            margin: 6px;
+            color: #c71585;
+        }
+        .cake-item .msnb {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 28px;
+            background: #f31596;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 18px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(243,21,150,.07);
+            transition: background 0.2s;
+        }
+        .cake-item .msnb:hover {
+            background: #ff0177;
+        }
+        .cake-item:hover {
+            transform: scale(1.04) translateY(-8px);
+            box-shadow: 0 8px 26px rgba(0,0,0,0.18);
+        }
+        @media (max-width: 700px) {
+            header { font-size: 28px; height: unset; padding: 16px; }
+            .navbar { font-size: 16px; padding: 10px; margin-top: -60px;}
+            #container { grid-template-columns: 1fr; padding: 20px 6px; }
+            .cake-item img { height: 150px;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1> PUFFY Bakery </h1>
+    </header>
+    <div class="navbar">
+        <a href="index.html">&#127968;Home</a>
+        <a href="contact.html">&#128222;Contact</a>
+        <a href="product.html">&#129473;All Product</a>
+    </div>
+    <div id="container"></div>
+    <script>
+        // Get product data from localStorage
+        let data = [];
+        try {
+            data = JSON.parse(localStorage.getItem("PRODUCTID")) || [];
+        } catch(e) {
+            data = [];
+        }
+        let pro = document.getElementById("container");
+        if (Array.isArray(data) && data.length > 0) {
+            for (let item of data) {
+                pro.innerHTML += `
+                    <div class="cake-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <h3>${item.name}</h3>
+                        <p>${item.quantity}</p>
+                        <p>Price: $${item.price}</p>
+                        <a href="acc.html" class="msnb">BUY NOW</a>
+                    </div>
+                `;
+            }
+        } else {
+            pro.innerHTML = `<p style="color:#fff;font-size:28px;text-align:center;">No products found.</p>`;
+        }
+    </script>
+</body>
+</html>
